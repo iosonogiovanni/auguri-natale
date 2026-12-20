@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buon Natale da Giovanni e Stefano</title>
+<meta name="claude:search" content="Biglietto di auguri di Natale animato: una busta di Babbo Natale arriva in volo, si apre e ne esce un biglietto che si apre con un tocco e racconta una storia illustrata in sette scene. Due amici addobbano l'albero, cucinano, incartano regali, giocano a carte, ballano, accolgono gli amici e tornano a casa in treno. Stile fumetto a china e acquerello su carta color crema, con neve che cade, personaggi che si alzano dalla pagina come in un libro pop-up e si muovono, e testi in alto che compaiono parola per parola.">
+<meta property="og:title" content="Una lettera dal Polo Nord per te">
+<meta property="og:description" content="Apri la busta e scopri il biglietto animato di Giovanni e Stefano">
+<meta property="og:image" content="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f6ecd8;--ink:#2a1f1a;--red:#a8262b;--green:#2f5d3a;--gold:#d9a531}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1f3a2a;color:var(--ink);font:18px/1.5 "Patrick Hand",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"Mountains of Christmas",cursive;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<style>
+#cover{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 30%,#2f5d3a,#16281d);z-index:3;transition:opacity .9s}
+#cover.gone{opacity:0;pointer-events:none}
+.card{position:relative;width:min(78vw,calc(76vh*.62));aspect-ratio:.62;perspective:1600px}
+.inside,.front{position:absolute;inset:0;border-radius:6px;box-shadow:0 20px 50px #0008}
+.inside{background:var(--paper);display:grid;place-content:center;text-align:center;padding:24px;gap:14px}
+.inside h2{color:var(--red);font-size:clamp(28px,7vw,40px)}
+.inside p{margin:0;font-size:20px}
+.front{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,.05,.25,1);z-index:2}
+.front .face,.front .back{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;overflow:hidden}
+.front .face{background:var(--paper) url(personaggi.jpg) center 78%/cover;border:10px solid var(--paper);outline:2px solid var(--red);outline-offset:-16px}
+.front .face h1{position:absolute;top:9%;left:0;right:0;text-align:center;color:var(--red);font-size:clamp(40px,11vw,64px);text-shadow:0 2px 0 #fff8}
+.front .face small{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:17px;color:var(--green)}
+.front .back{transform:rotateY(180deg);background:#efe2c6}
+.card.open .front{transform:rotateY(-165deg)}
+.hint{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+#go{margin-top:6px;justify-self:center;background:var(--red);color:#fff;border:0;border-radius:30px;padding:12px 26px;min-height:44px;font-size:20px;opacity:0;transition:opacity .8s 1.4s}
+.card.open #go{opacity:1}
+</style>
+<style>
+#env{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2f5d3a,#16281d);transition:opacity .9s}
+#env.gone{opacity:0;pointer-events:none}
+.e{position:relative;width:min(86vw,420px);aspect-ratio:1.45;perspective:1200px;cursor:pointer;animation:fly 1.6s cubic-bezier(.22,1.2,.36,1) both .3s}
+.e.landed{animation:none}
+.e.landed.idle{animation:float 3s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-70vw,-90vh) rotate(-35deg) scale(.6);opacity:0}15%{opacity:1}70%{transform:translate(4vw,2vh) rotate(4deg) scale(1.02)}100%{transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.e>*{position:absolute;inset:0}
+.e .body{background:#b3262c;border-radius:6px;box-shadow:0 24px 50px #0008}
+.e .letter{z-index:1;inset:auto;left:22.65%;top:-14.3%;width:54.7%;height:127.6%;background:var(--paper) url(personaggi.jpg) center 78%/cover;border-radius:4px;border:5px solid var(--paper);outline:2px solid var(--red);outline-offset:-9px;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.3,1.2,.5,1);display:grid;align-content:start;justify-items:center;box-shadow:0 4px 14px #0004}
+.e .letter span{margin-top:9%;font:700 clamp(18px,5vw,26px)/1 "Mountains of Christmas",cursive;color:var(--red)}
+.e .pocket{z-index:2;background:linear-gradient(160deg,#c4323a,#9e1f25);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
+.e .pocket::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#fff1 0 2px,transparent 2px 9px)}
+.e .flap{bottom:auto;height:58%;background:linear-gradient(#d23c43,#a92229);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s ease-in;z-index:3}
+.e .seal{inset:auto;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1c24c,#b8841c);box-shadow:0 3px 6px #0006,inset 0 0 0 4px #c9952a;display:grid;place-items:center;color:#7a4f08;font:700 28px/1 "Mountains of Christmas",serif;z-index:4;transition:transform .4s,opacity .4s}
+.e .stamp{inset:auto;right:5%;top:62%;width:58px;height:70px;background:var(--paper);border:3px dotted #fff;outline:2px solid var(--paper);display:grid;place-items:center;z-index:2;transform:rotate(4deg)}
+.e .addr{inset:auto;left:7%;bottom:9%;color:#fde9c8;font-size:clamp(15px,4vw,19px);line-height:1.2;z-index:2}
+.e .addr b{font-family:"Mountains of Christmas";font-size:1.35em;color:#fff}
+.e .post{inset:auto;right:26%;top:56%;width:70px;height:70px;border:2px solid #fde9c8aa;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fde9c8cc;font-size:11px;line-height:1.1;transform:rotate(-12deg);z-index:2}
+.e.open .seal{transform:scale(1.4);opacity:0}
+.e.open .flap{transform:rotateX(180deg)}
+.e.out .letter{transform:translateY(-52%) rotate(-90deg)}
+.e.drop .letter{z-index:6;transition:transform 1.2s cubic-bezier(.45,.05,.25,1)}
+.e.drop>:not(.letter){opacity:0;transition:opacity .7s .2s}
+.e.drop .body,.e.drop .pocket{transform:translateY(25vh);transition:opacity .7s .2s,transform .9s ease-in}
+.e.flapback .flap{z-index:0}
+#env .hint2{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#fde9c8;font-size:20px;opacity:0;transition:opacity .6s}
+#env .hint2.on{opacity:1;animation:pulse 1.6s ease-in-out infinite}
+#cover.wait{opacity:0;pointer-events:none}
+
+.card{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+</style>
+<section id="env">
+  <div class="e" id="envelope" role="button" tabindex="0" aria-label="Apri la busta di Babbo Natale">
+    <div class="body"></div>
+    <div class="letter"><span>Buon Natale</span></div>
+    <div class="pocket"></div>
+    <div class="addr">Da: <b>Babbo Natale</b><br>Polo Nord · Consegna speciale</div>
+    <div class="post">POLO NORD<br>★<br>24 DIC</div>
+    <div class="stamp"><svg viewBox="0 0 40 40" width="42" height="42" aria-hidden="true"><path d="M8 29 C10 18 16 8 27 9 C31 10 33 14 32 19 L28 18 C27 15 25 14 23 15 C18 18 17 24 17 29 Z" fill="#c42a30"/><rect x="5" y="27" width="20" height="7" rx="3.5" fill="#fff" stroke="#ddd"/><circle cx="31" cy="21" r="4.5" fill="#fff" stroke="#ddd"/></svg></div>
+    <div class="flap"></div>
+    <div class="seal">★</div>
+  </div>
+  <div class="hint2" id="hint2">tocca la busta per aprirla</div>
+</section>
+<section id="cover" class="wait">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="Apri il biglietto">
+    <div class="inside">
+      <h2>Perché il Natale è il periodo più bello dell'anno?</h2>
+      <p>Te lo raccontiamo noi.</p>
+      <button id="go">Scopri la storia</button>
+    </div>
+    <div class="front">
+      <div class="face"><h1>Buon Natale</h1><small class="hint">tocca per aprire</small></div>
+      <div class="back"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#story{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;background:var(--paper);visibility:hidden}
+#story.on{visibility:visible}
+.sc{height:100%;scroll-snap-align:start;display:grid;grid-template-rows:auto auto;align-content:center;align-items:start;justify-items:center;padding:18px 16px 22px;gap:12px;position:relative}
+.top{text-align:center;max-width:32ch}
+.n{display:block;font-family:"Mountains of Christmas";font-size:22px;color:var(--red);line-height:1}
+.sc p{margin:4px 0 0;font-size:clamp(21px,5.4vw,28px);line-height:1.25;min-height:2.5em}
+.sc p span{opacity:0;display:inline-block;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.sc.in p span{opacity:1;transform:none}
+.frame{position:relative;width:min(100%,calc((100dvh - 190px)*.75));aspect-ratio:3/4;overflow:hidden;border:8px solid #fff;box-shadow:0 10px 30px #0003;transform:rotate(var(--r,-1deg));background:#e9dcc0;container-type:inline-size}
+.stage{position:absolute;inset:0;transform:scale(1.08);transition:transform 9s cubic-bezier(.2,.6,.3,1);perspective:900px}
+.sc.in .stage{transform:scale(1)}
+.stage>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp{position:absolute;transform-origin:50% 100%;opacity:0;transform:rotateX(78deg);transition:opacity .35s,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.sc.in .sp{opacity:1;transform:rotateX(0)}
+.sp img{display:block;width:100%;transform-origin:var(--o,50% 100%)}
+.sc.in .sp img{animation:var(--a) var(--d,2.4s) cubic-bezier(.45,0,.55,1) var(--w,1.4s) infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.996,1.014)}}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes reach{0%,100%{transform:scale(1,1) rotate(0)}45%,60%{transform:scale(.99,1.03) rotate(.8deg)}}
+@keyframes knead{0%,100%{transform:rotate(0) scale(1,1)}25%{transform:rotate(1.2deg) scale(1.005,.99)}50%{transform:rotate(0) scale(1,1)}75%{transform:rotate(-1.2deg) scale(1.005,.99)}}
+@keyframes cheer{0%,55%,100%{transform:scale(1,1)}10%{transform:scale(1.03,.95)}22%{transform:scale(.97,1.06)}34%{transform:scale(1.02,.98)}44%{transform:scale(1,1.01)}}
+@keyframes huff{0%,50%,100%{transform:rotate(0)}8%{transform:rotate(-2.2deg)}16%{transform:rotate(2deg)}24%{transform:rotate(-1.4deg)}32%{transform:rotate(.8deg)}}
+@keyframes dance{0%,100%{transform:rotate(-3deg) scale(1,1)}12%{transform:rotate(-1deg) scale(1.02,.96)}25%{transform:rotate(0) scale(.98,1.03)}50%{transform:rotate(3deg) scale(1,1)}62%{transform:rotate(1deg) scale(1.02,.96)}75%{transform:rotate(0) scale(.98,1.03)}}
+@keyframes wave{0%,100%{transform:rotate(-1.5deg) scale(1,1)}50%{transform:rotate(1.5deg) scale(.995,1.012)}}
+@keyframes rumble{0%,100%{transform:translate(0,0)}20%{transform:translate(.4px,-1.2px)}40%{transform:translate(-.3px,.6px)}60%{transform:translate(.2px,-.8px)}80%{transform:translate(-.4px,.4px)}}
+.sc.in .train .stage{animation:rumble .42s linear infinite}
+@media (prefers-reduced-motion:reduce){.sp,.stage{opacity:1!important;transform:none!important}}
+.end{grid-template-rows:auto;align-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#2f5d3a,#16281d);color:var(--paper)}
+.end h2{font-size:clamp(44px,12vw,80px);color:#fff}
+.end .sig{font-family:"Mountains of Christmas";font-size:clamp(30px,8vw,46px);color:var(--gold);margin-top:18px}
+.end .y{font-size:22px;margin-top:6px}
+#nav{position:fixed;right:14px;bottom:14px;z-index:6;display:none;gap:8px}
+#nav.on{display:flex}
+#nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;box-shadow:0 4px 12px #0004}
+#nav button:focus-visible,#go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<main id="story" aria-label="La storia"></main>
+<div id="nav"><button id="prev" aria-label="Scena precedente">↑</button><button id="next" aria-label="Scena successiva">↓</button></div>
+
+<script>
+{
+// sprite: [file, left%, top%, width%, idle animation, duration, pivot]
+const scenes=[
+ ["Perché la casa si accende, una pallina alla volta.",[["q1a.webp",8.67,17.58,39.22,"reach","3s","50% 100%"],["q1b.webp",56.78,33.75,35.11,"sway","2.6s","50% 100%"]]],
+ ["Perché c'è profumo di cose buone e farina dappertutto.",[["q2a.webp",8.67,27.5,42,"knead","1.4s","50% 100%"],["q2b.webp",46.78,28.67,44.11,"breathe","2s","50% 100%"]]],
+ ["Perché si pensa agli altri, e in ogni pacchetto si incarta un po' di affetto.",[["q3a.webp",9,29.42,87.67,"breathe","2.6s","50% 100%"]]],
+ ["Perché si ride, si bara un po' e si urla «Uno!».",[["u4a.webp",7,30,47.56,"wave","1.6s","40% 100%"],["u4b.webp",54.33,30.33,40.11,"huff","2.4s","50% 100%"]]],
+ ["Perché si balla anche senza saper ballare.",[["q5a.webp",3.22,25.58,49.33,"dance","1.2s","45% 100%"],["q5b.webp",56,27.67,36.78,"dance","1.2s","55% 100%"]]],
+ ["Perché la porta resta aperta per le persone a cui vogliamo bene.",[["q6a.webp",13.11,34.5,54.33,"wave","1.9s","50% 100%"]]],
+ ["E perché alla fine ogni strada riporta a casa, in famiglia.",[["q7a.webp",6.22,39.08,55.89,"breathe","3s","50% 100%"]]]
+];
+const story=document.getElementById('story');
+story.innerHTML=scenes.map((s,i)=>`<section class="sc"><div class="top"><span class="n">${i+1}/7</span><p>${s[0].split(' ').map((w,j)=>`<span style="transition-delay:${.3+j*.1}s">${w}</span>`).join(' ')}</p></div><div class="frame${i==6?' train':''}" style="--r:${i%2?1:-1}deg"><div class="stage"><img class="bg" src="bg${i+1}.jpg" alt="" loading="${i<2?'eager':'lazy'}">${s[1].map((p,k)=>`<div class="sp" style="left:${p[1]}%;top:${p[2]}%;width:${p[3]}%;transition-delay:${.5+k*.3}s"><img src="${p[0]}" alt="" style="--a:${p[4]};--d:${p[5]};--o:${p[6]};--w:${1.5+k*.3}s"></div>`).join('')}</div></div></section>`).join('')+
+ `<section class="sc end"><div><h2>Buon Natale</h2><div class="y">e felice anno nuovo!</div><div class="sig">Giovanni e Stefano</div></div></section>`;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{root:story,threshold:.55});
+story.querySelectorAll('.sc').forEach(s=>io.observe(s));
+
+const env=document.getElementById('env'),envelope=document.getElementById('envelope'),hint2=document.getElementById('hint2');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const landed=()=>{envelope.classList.add('landed','idle');hint2.classList.add('on')};
+if(reduce)landed();else envelope.addEventListener('animationend',e=>{if(e.animationName==='fly')landed()});
+let opened=false;
+const openEnv=()=>{if(opened)return;opened=true;hint2.classList.remove('on');envelope.classList.remove('idle');envelope.classList.add('open');
+ setTimeout(()=>envelope.classList.add('flapback'),reduce?0:380);
+ setTimeout(()=>envelope.classList.add('out'),reduce?0:750);
+ setTimeout(()=>{const L=envelope.querySelector('.letter'),r=L.getBoundingClientRect(),t=document.getElementById('card').getBoundingClientRect();
+  const sc=t.width/L.offsetWidth,dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+  envelope.classList.add('drop');L.style.transform=`translate(${dx}px,${dy}px) translateY(-52%) rotate(0deg) scale(${sc})`},reduce?0:1900);
+ setTimeout(()=>{env.classList.add('gone');document.getElementById('cover').classList.remove('wait')},reduce?50:3300)};
+envelope.addEventListener('click',openEnv);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+const card=document.getElementById('card'),cover=document.getElementById('cover'),nav=document.getElementById('nav');
+const open=()=>card.classList.add('open');
+card.addEventListener('click',e=>{if(e.target.id!=='go')open()});
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+document.getElementById('go').addEventListener('click',e=>{e.stopPropagation();story.classList.add('on');cover.classList.add('gone');nav.classList.add('on');story.scrollTo(0,0)});
+
+const step=d=>{const h=story.clientHeight,i=Math.round(story.scrollTop/h)+d;story.scrollTo({top:i*h,behavior:'smooth'})};
+document.getElementById('next').addEventListener('click',()=>step(1));
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+addEventListener('keydown',e=>{if(!story.classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight')step(1);if(e.key==='ArrowUp'||e.key==='ArrowLeft')step(-1)});
+
+const cv=document.getElementById('snow'),x=cv.getContext('2d');let W,H,fl=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+for(let i=0;i<90;i++)fl.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.3+Math.random()*.7,w:Math.random()*6});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tick=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of fl){f.y+=f.s/H*1.6;if(f.y>1.02){f.y=-.02;f.x=Math.random()}const px=f.x*W+Math.sin(t/1600+f.w)*14;x.beginPath();x.arc(px,f.y*H,f.r,0,7);x.fill()}if(!still)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
