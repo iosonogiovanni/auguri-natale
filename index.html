@@ -159,13 +159,13 @@ button{font:inherit;cursor:pointer}
 {
 // sprite: [file, left%, top%, width%, idle animation, duration, pivot]
 const scenes=[
- ["Perché la casa si accende, una pallina alla volta.",[["q1a.webp",8.67,17.58,39.22,"reach","3s","50% 100%"],["q1b.webp",56.78,33.75,35.11,"sway","2.6s","50% 100%"]]],
- ["Perché c'è profumo di cose buone e farina dappertutto.",[["q2a.webp",8.67,27.5,42,"knead","1.4s","50% 100%"],["q2b.webp",46.78,28.67,44.11,"breathe","2s","50% 100%"]]],
- ["Perché si pensa agli altri, e in ogni pacchetto si incarta un po' di affetto.",[["q3a.webp",9,29.42,87.67,"breathe","2.6s","50% 100%"]]],
- ["Perché si ride, si bara un po' e si urla «Uno!».",[["u4a.webp",7,30,47.56,"wave","1.6s","40% 100%"],["u4b.webp",54.33,30.33,40.11,"huff","2.4s","50% 100%"]]],
- ["Perché si balla anche senza saper ballare.",[["q5a.webp",3.22,25.58,49.33,"dance","1.2s","45% 100%"],["q5b.webp",56,27.67,36.78,"dance","1.2s","55% 100%"]]],
+ ["Perché la casa si accende, una pallina alla volta.",[["q1a.webp?v=2",8.67,17.58,39.22,"reach","3s","50% 100%"],["q1b.webp?v=2",56.78,33.75,35.11,"sway","2.6s","50% 100%"]]],
+ ["Perché c'è profumo di cose buone e farina dappertutto.",[["q2a.webp?v=2",8.67,27.5,42,"knead","1.4s","50% 100%"],["q2b.webp?v=2",46.78,28.67,44.11,"breathe","2s","50% 100%"]]],
+ ["Perché si pensa agli altri, e in ogni pacchetto si incarta un po' di affetto.",[["q3a.webp?v=2",9,29.42,87.67,"breathe","2.6s","50% 100%"]]],
+ ["Perché si ride, si bara un po' e si urla «Uno!».",[["u4a.webp?v=2",7,30,47.56,"wave","1.6s","40% 100%"],["u4b.webp?v=2",54.33,30.33,40.11,"huff","2.4s","50% 100%"]]],
+ ["Perché si balla anche senza saper ballare.",[["q5a.webp?v=2",3.22,25.58,49.33,"dance","1.2s","45% 100%"],["q5b.webp?v=2",56,27.67,36.78,"dance","1.2s","55% 100%"]]],
  ["Perché la porta resta aperta per le persone a cui vogliamo bene.",[["q6a.webp?v=2",13.11,34.5,54.33,"wave","1.9s","50% 100%"]]],
- ["E perché alla fine ogni strada riporta a casa, in famiglia.",[["q7a.webp",6.22,39.08,55.89,"breathe","3s","50% 100%"]]]
+ ["E perché alla fine ogni strada riporta a casa, in famiglia.",[["q7a.webp?v=2",6.22,39.08,55.89,"breathe","3s","50% 100%"]]]
 ];
 const story=document.getElementById('story');
 story.innerHTML=scenes.map((s,i)=>`<section class="sc"><div class="top"><span class="n">${i+1}/7</span><p>${s[0].split(' ').map((w,j)=>`<span style="transition-delay:${.3+j*.1}s">${w}</span>`).join(' ')}</p></div><div class="frame${i==6?' train':''}" style="--r:${i%2?1:-1}deg"><div class="stage"><img class="bg" src="bg${i+1}.jpg" alt="" loading="${i<2?'eager':'lazy'}">${s[1].map((p,k)=>`<div class="sp" style="left:${p[1]}%;top:${p[2]}%;width:${p[3]}%;transition-delay:${.5+k*.3}s"><img src="${p[0]}" alt="" style="--a:${p[4]};--d:${p[5]};--o:${p[6]};--w:${1.5+k*.3}s"></div>`).join('')}</div></div></section>`).join('')+
