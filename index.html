@@ -39,11 +39,12 @@ button{font:inherit;cursor:pointer}
 .front{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,.05,.25,1);z-index:2}
 .front .face,.front .back{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;overflow:hidden}
 .front .face{background:var(--paper) url(personaggi.jpg) center 78%/cover;border:10px solid var(--paper);outline:2px solid var(--red);outline-offset:-16px}
-.front .face h1{position:absolute;top:9%;left:0;right:0;text-align:center;color:var(--red);font-size:clamp(40px,11vw,64px);text-shadow:0 2px 0 #fff8}
-.front .face small{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:17px;color:var(--green)}
+.front .face h1{position:absolute;white-space:nowrap;top:9%;left:0;right:0;text-align:center;color:var(--red);font-size:clamp(40px,11vw,64px);text-shadow:0 2px 0 #fff8}
+.front .face small{position:absolute;top:25%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 22px;border-radius:30px;background:var(--red);color:#fff;font-size:clamp(20px,5.6vw,24px);line-height:1.2;box-shadow:0 4px 10px #0003}
 .front .back{transform:rotateY(180deg);background:#efe2c6}
 .card.open .front{transform:rotateY(-165deg)}
-.hint{animation:pulse 1.6s ease-in-out infinite}
+.hint{animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{50%{transform:translateX(-50%) scale(1.07)}}
 @keyframes pulse{50%{opacity:.4}}
 #go{margin-top:6px;justify-self:center;background:var(--red);color:#fff;border:0;border-radius:30px;padding:12px 26px;min-height:44px;font-size:20px;opacity:0;transition:opacity .8s 1.4s}
 .card.open #go{opacity:1}
@@ -102,7 +103,7 @@ button{font:inherit;cursor:pointer}
       <button id="go">Scopri la storia</button>
     </div>
     <div class="front">
-      <div class="face"><h1>Buon Natale</h1><small class="hint">tocca per aprire</small></div>
+      <div class="face"><h1>Buon Natale</h1><small class="hint">Tocca per aprire</small></div>
       <div class="back"></div>
     </div>
   </div>
