@@ -60,7 +60,7 @@ button{font:inherit;cursor:pointer}
 .e>*{position:absolute;inset:0}
 .e .body{background:#b3262c;border-radius:6px;box-shadow:0 24px 50px #0008}
 .e .letter{z-index:1;inset:auto;left:22.65%;top:-14.3%;width:54.7%;height:127.6%;background:var(--paper) url(personaggi.jpg) center 78%/cover;border-radius:4px;border:5px solid var(--paper);outline:2px solid var(--red);outline-offset:-9px;transform:rotate(-90deg);transition:transform 1s cubic-bezier(.3,1.2,.5,1);display:grid;align-content:start;justify-items:center;box-shadow:0 4px 14px #0004}
-.e .letter span{margin-top:9%;font:700 clamp(18px,5vw,26px)/1 "Mountains of Christmas",cursive;color:var(--red)}
+.e .letter span{position:absolute;top:9%;left:0;right:0;text-align:center;white-space:nowrap;font:700 26px/1.05 "Mountains of Christmas",cursive;color:var(--red);text-shadow:0 1px 0 #fff8}
 .e .pocket{z-index:2;background:linear-gradient(160deg,#c4323a,#9e1f25);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
 .e .pocket::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#fff1 0 2px,transparent 2px 9px)}
 .e .flap{bottom:auto;height:58%;background:linear-gradient(#d23c43,#a92229);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s ease-in;z-index:3}
@@ -79,6 +79,8 @@ button{font:inherit;cursor:pointer}
 #env .hint2{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#fde9c8;font-size:20px;opacity:0;transition:opacity .6s}
 #env .hint2.on{opacity:1;animation:pulse 1.6s ease-in-out infinite}
 #cover.wait{opacity:0;pointer-events:none}
+#cover.wait .hint{opacity:0}
+#cover .hint{transition:opacity .6s .5s}
 
 .card{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
 </style>
@@ -179,14 +181,18 @@ const env=document.getElementById('env'),envelope=document.getElementById('envel
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const landed=()=>{envelope.classList.add('landed','idle');hint2.classList.add('on')};
 if(reduce)landed();else envelope.addEventListener('animationend',e=>{if(e.animationName==='fly')landed()});
-let opened=false;
+// the card inside the envelope is an exact miniature of the cover, so nothing jumps when one replaces the other
+const mini=()=>{if(opened)return;const L=envelope.querySelector('.letter'),c=document.getElementById('card'),k=L.offsetWidth/c.offsetWidth,t=L.querySelector('span');
+ L.style.borderWidth=10*k+'px';L.style.borderRadius=6*k+'px';L.style.outlineWidth=2*k+'px';L.style.outlineOffset=-16*k+'px';
+ t.style.fontSize=parseFloat(getComputedStyle(c.querySelector('h1')).fontSize)*k+'px'};
+let opened=false;mini();addEventListener('resize',mini);
 const openEnv=()=>{if(opened)return;opened=true;hint2.classList.remove('on');envelope.classList.remove('idle');envelope.classList.add('open');
  setTimeout(()=>envelope.classList.add('flapback'),reduce?0:380);
  setTimeout(()=>envelope.classList.add('out'),reduce?0:750);
  setTimeout(()=>{const L=envelope.querySelector('.letter'),r=L.getBoundingClientRect(),t=document.getElementById('card').getBoundingClientRect();
   const sc=t.width/L.offsetWidth,dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
   envelope.classList.add('drop');L.style.transform=`translate(${dx}px,${dy}px) translateY(-52%) rotate(0deg) scale(${sc})`},reduce?0:1900);
- setTimeout(()=>{env.classList.add('gone');document.getElementById('cover').classList.remove('wait')},reduce?50:3300)};
+ setTimeout(()=>{const c=document.getElementById('cover');c.style.transition='none';c.classList.remove('wait');c.offsetWidth;c.style.transition='';env.classList.add('gone')},reduce?50:3300)};
 envelope.addEventListener('click',openEnv);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 const card=document.getElementById('card'),cover=document.getElementById('cover'),nav=document.getElementById('nav');
