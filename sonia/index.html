@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronto?</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="description" content="C'è un biglietto per te. Serve la parola d'ordine.">
+<meta property="og:title" content="Pronto?">
+<meta property="og:description" content="C'è un biglietto per te. Serve la parola d'ordine.">
+<meta property="og:image" content="https://iosonogiovanni.github.io/auguri-natale/sonia/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://iosonogiovanni.github.io/auguri-natale/sonia/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:480px;display:grid;place-content:center;justify-items:center;text-align:center;padding:80px 24px 40px;color:#fff1dc;font:20px/1.4 Figtree,system-ui,sans-serif;background:linear-gradient(#0000 60%,#30020c88),repeating-linear-gradient(90deg,#7c0a1d 0,#c91d36 26px,#a81128 44px,#5f0615 62px)}
+#pel{position:fixed;inset:0 0 auto;width:100%;height:66px}
+h1{font:400 clamp(44px,12vw,72px)/1.05 Limelight,Georgia,serif;margin:0 0 18px}
+p{margin:0;max-width:26ch}
+form{display:flex;gap:10px;margin:24px 0 14px;width:min(320px,86vw)}
+input,button{font:600 18px/1 Figtree,system-ui,sans-serif;min-height:54px;border:0;border-radius:99px;padding:0 22px;color:#3a0710}
+input{flex:1;min-width:0;background:#fff1dc;text-align:center}
+button{background:#ffc85a;cursor:pointer;box-shadow:0 4px 0 #0005}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #ffc85a;outline-offset:3px}
+#m{min-height:2.8em;font-size:17px}
+.no{animation:s .4s}@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.no{animation:none}}
+</style>
+</head>
+<body>
+<svg id="pel" aria-hidden="true"><defs><pattern id="p" width="120" height="66" patternUnits="userSpaceOnUse"><path fill="#d99a2b" d="M0 0h120v36q-60 58-120 0z"/><path fill="#a81128" d="M0 0h120v28q-60 58-120 0z"/><path fill="#c91d36" d="M20 0h80q-10 40-40 50-30-10-40-50z"/><path fill="#7c0a1d" d="M52 0h16l-8 52z"/></pattern></defs><rect width="100%" height="66" fill="url(#p)"/></svg>
+<h1>Pronto?</h1>
+<p>Per entrare in sala serve la parola d'ordine. Indizio: quella che ti riesce meglio.</p>
+<form id="f"><input id="w" aria-label="Parola d'ordine" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"><button id="b">Entra</button></form>
+<p id="m" role="status"></p>
+<script>
+{
+const $=i=>document.getElementById(i),key=location.hash.slice(1);
+const say=t=>$('m').textContent=t;
+if(!key)say('Il link non è completo: aprilo dal messaggio che hai ricevuto.');
+const data=fetch('biglietto.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const w=$('w').value.toLowerCase().replace(/[^a-z]/g,'').replace(/n+/g,'n').replace(/o+/g,'o');
+ if(!w)return;
+ $('b').disabled=true;say('Un attimo…');
+ let d;try{d=await data}catch{say('Non riesco a caricare il biglietto. Ricarica la pagina.');$('b').disabled=false;return}
+ try{
+  const en=new TextEncoder(),m=await crypto.subtle.importKey('raw',en.encode(key+':'+w),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt']);
+  const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))));
+  let h=o.html;
+  for(const [n,[t,b]] of Object.entries(o.files))h=h.split(n).join(URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:t})));
+  document.open();document.write(h);document.close();
+ }catch{
+  $('b').disabled=false;say(key?'Risposta troppo gentile. Riprova.':'Il link non è completo: aprilo dal messaggio che hai ricevuto.');
+  $('f').classList.remove('no');void $('f').offsetWidth;$('f').classList.add('no');$('w').select();
+ }
+});
+}
+</script>
+</body>
+</html>
