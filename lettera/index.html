@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una lettera per te</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="description" content="Per aprirla, rispondi a una domanda.">
+<meta property="og:title" content="È arrivata una lettera per te">
+<meta property="og:description" content="Per aprirla, rispondi a una domanda.">
+<meta property="og:image" content="https://iosonogiovanni.github.io/auguri-natale/lettera/anteprima.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://iosonogiovanni.github.io/auguri-natale/lettera/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mountains+of+Christmas:wght@700&family=Patrick+Hand&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:grid;place-items:center;padding:16px;background:#1b3828;color:#2a1f1a;font:20px/1.4 "Patrick Hand",system-ui,sans-serif}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.l{position:relative;width:min(100%,440px);padding:14px;border-radius:6px;background:repeating-linear-gradient(-45deg,#b3262c 0 13px,#fff8ea 13px 26px);box-shadow:0 22px 44px #0007}
+form{background:#f6ebd2;border-radius:2px;padding:38px 24px 24px;text-align:center}
+h1{margin:0 0 22px;font:700 clamp(36px,10.5vw,50px)/1.05 "Mountains of Christmas",Georgia,serif;color:#b3262c}
+input,button{display:block;width:100%;min-height:54px;font:22px/1 "Patrick Hand",system-ui,sans-serif;border-radius:30px;text-align:center}
+input{border:2px solid #b3262c;background:#fffaf0;color:#2a1f1a;padding:0 18px;margin-bottom:12px}
+button{border:0;background:#b3262c;color:#fff;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #e0a400;outline-offset:3px}
+#m{margin:14px 0 0;min-height:2.8em}
+.no{animation:s .4s}@keyframes s{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.no{animation:none}}
+</style></head><body>
+<svg id="neve" aria-hidden="true"></svg>
+<div class="l"><form id="f"><h1><label for="w">Come ti chiami?</label></h1><input id="w" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30"><button id="b">Apri la lettera</button><p id="m" role="status"></p></form></div>
+<script>
+{
+const $=i=>document.getElementById(i),key=location.hash.slice(1),say=t=>$('m').textContent=t;
+$('neve').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*37.7%100}%" cy="${i*61.3%100}%" r="${1.5+i%3}" fill="#fff" opacity="${.25+i%3*.18}"/>`).join('');
+const link='Il link non è completo: aprilo dal messaggio che hai ricevuto.';if(!key)say(link);
+const data=fetch('lettera.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+let n=0;const NO=['Quello lo usano gli altri. Come ti chiami davvero?','Fuochino? No. Pensa a come ti chiamo io.','La lettera è per un’altra persona, o stai facendo il furbo?'];
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const w=$('w').value.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');if(!w)return;
+ $('b').disabled=true;say('Un attimo…');
+ let d;try{d=await data}catch{say('Non riesco a caricare la lettera. Ricarica la pagina.');$('b').disabled=false;return}
+ try{
+  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(key+':'+w),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt']);
+  const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))));
+  let h=o.html;
+  for(const [f,[t,b]] of Object.entries(o.files))h=h.split(f).join(URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:t})));
+  document.open();document.write(h);document.close();
+ }catch{
+  $('b').disabled=false;say(key?NO[n++%NO.length]:link);
+  $('f').classList.remove('no');void $('f').offsetWidth;$('f').classList.add('no');$('w').select();
+ }
+});
+}
+</script></body></html>
