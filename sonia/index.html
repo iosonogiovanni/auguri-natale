@@ -57,6 +57,9 @@ $('f').addEventListener('submit',async e=>{
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},m,{name:'AES-GCM',length:256},false,['decrypt']);
   const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28))));
   let h=o.html;
+  // Musica: al posto del brano cifrato usa quello comune a tutti i minisiti
+  for(const f of Object.keys(o.files))if(f.endsWith('.mp3')){delete o.files[f];h=h.split(f).join('../carole.mp3')}
+  h=h.replace(/song\.volume=\.\d+/,'song.volume=.7').replace('id="mus"','id="mus" title="Musica: canti tradizionali, suonati con i campioni FluidR3 GM (CC BY 3.0)"');
   for(const [n,[t,b]] of Object.entries(o.files))h=h.split(n).join(URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:t})));
   document.open();document.write(h);document.close();
  }catch{
