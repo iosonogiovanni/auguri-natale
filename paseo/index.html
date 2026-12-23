@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Buon Natale Paseo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="È arrivata una lettera per te">
+<meta property="og:description" content="Da Paseo, a Paseo. Aprila!">
+<meta property="og:image" content="https://iosonogiovanni.github.io/auguri-natale/paseo/anteprima.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://iosonogiovanni.github.io/auguri-natale/paseo/">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mountains+of+Christmas:wght@700&family=Patrick+Hand&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f8efdc;--ink:#2a1f1a;--red:#b3262c;--green:#1f4230;--sea:#0f8f98;--sun:#ffd34a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#1b3828;color:var(--ink);font:18px/1.45 "Patrick Hand",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:20px/1.15 "Patrick Hand",system-ui,sans-serif;min-height:46px;padding:11px 24px;border:0;border-radius:30px;background:var(--red);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+[hidden]{display:none!important}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.pieno{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="neve" aria-hidden="true"></svg>
+
+<style>
+.e{--s:repeating-linear-gradient(-45deg,#b3262c 0 13px,#fff8ea 13px 26px);position:relative;width:min(88vw,470px);aspect-ratio:1.5;margin-top:8vh;padding:0;border-radius:5px;background:none;color:var(--ink);perspective:1100px;animation:cade 2.3s cubic-bezier(.3,.7,.3,1) both .3s}
+@keyframes cade{0%{transform:translate(-22vw,-110vh) rotate(-26deg)}35%{transform:translate(16vw,-62vh) rotate(17deg)}65%{transform:translate(-9vw,-22vh) rotate(-10deg)}88%{transform:translate(1vw,1.5vh) rotate(2deg)}100%{transform:none}}
+.e>*{position:absolute}
+.dietro{inset:0;border-radius:5px;background:#d9c49b;box-shadow:0 22px 44px #0007}
+.foglio{left:22%;top:7%;width:56%;aspect-ratio:.64;top:50%;margin-top:-43.75%;transform:rotate(-90deg);border-radius:6px;background:var(--paper) url(personaggi.jpg) center 80%/cover;border:7px solid var(--paper);outline:1px solid var(--red);outline-offset:-11px;transition:transform 1s .5s cubic-bezier(.4,0,.3,1);container-type:inline-size}
+.foglio i{display:block;padding-top:12%;font:700 14.5cqw/1.05 "Mountains of Christmas",Georgia,serif;color:var(--red);text-align:center}
+.davanti{inset:0;border-radius:5px;background:var(--s)}
+.davanti::before{content:"";position:absolute;inset:11px;border-radius:2px;background:radial-gradient(circle at 80% 85%,#e4cf9f88,#0000 45%),radial-gradient(circle at 12% 20%,#e4cf9f77,#0000 40%),#f6ebd2}
+.lembo{left:0;right:0;top:0;height:60%;transform-origin:top;z-index:4;transition:transform .7s,z-index 0s .35s}
+.dietro{z-index:0}.foglio{z-index:1}.davanti{z-index:2}.ind,.boll,.timb{z-index:3}
+.lembo svg{width:100%;height:100%;display:block;overflow:visible}
+.ind{left:9%;bottom:11%;text-align:left;font-size:clamp(16px,4.2vw,20px);line-height:1.3}
+.ind b{font:700 1.45em/1 "Mountains of Christmas",Georgia,serif;color:var(--red)}
+.boll{right:7%;bottom:12%;width:17%;transform:rotate(3deg)}
+.timb{right:20%;bottom:9%;width:21%;opacity:.7}
+.aperta{animation:none}.aperta .lembo{transform:translateY(0) scaleY(-1);z-index:0}.aperta .foglio{transform:translateY(-72%) rotate(-90deg)}
+.aperta~.dica{display:none}
+.via .foglio{visibility:hidden}.via>:not(.foglio){transform:translateY(120vh);transition:transform .9s ease-in}.via>.lembo.lembo{transform:translateY(120vh) scaleY(-1)}
+.dica{position:absolute;bottom:7vh;left:0;right:0;text-align:center;color:#fdeccd;font-size:21px;animation:app .6s 2.6s both}
+@keyframes app{from{opacity:0}}
+</style>
+<section id="s0" class="pieno">
+<button class="e" id="busta" aria-label="Lettera da Paseo a Paseo: tocca per aprirla">
+<span class="dietro"></span><span class="foglio" id="foglio"><i>Buon Natale Paseo</i></span><span class="davanti"></span>
+<span class="ind">Da: <b>Paseo</b><br>A: <b>Paseo</b></span>
+<svg class="timb" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#4a3b3a" stroke-width="2"><circle cx="42" cy="50" r="34"/><circle cx="42" cy="50" r="23"/><path d="M74 36q10-6 20 0M76 46q10-6 20 0M76 56q10-6 20 0M74 66q10-6 20 0"/></g><text x="42" y="48" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#4a3b3a">24 DIC</text><text x="42" y="61" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#4a3b3a">2026</text></svg>
+<svg class="boll" viewBox="0 0 80 96" aria-hidden="true"><rect width="80" height="96" fill="#fffaf0"/><rect x="2" y="2" width="76" height="92" fill="none" stroke="#d9c49b" stroke-width="4" stroke-dasharray="3 5"/><rect x="9" y="9" width="62" height="78" fill="#2f6b4a"/><path d="M40 16 57 40H49L62 60H18L31 40H23Z" fill="#dff0d8"/><path d="M36 60h8v10h-8z" fill="#7a4a2c"/><circle cx="34" cy="46" r="3.4" fill="#b3262c"/><circle cx="46" cy="53" r="3.4" fill="#b3262c"/><circle cx="41" cy="33" r="3" fill="#ffd34a"/><text x="40" y="83" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="#fffaf0">Natale</text></svg>
+<span class="lembo"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="righe" width="17" height="17" patternUnits="userSpaceOnUse"><path fill="#fff8ea" d="M0 0h17v17H0z"/><path fill="#b3262c" d="M0 0h8.5v17H0z"/></pattern></defs><path d="M2 2H298L156 116Q150 121 144 116Z" fill="#0003" transform="translate(0 4)"/><path d="M0 0H300L156 114Q150 119 144 114Z" fill="url(#righe)"/><path d="M22 0H278L155 97Q150 101 145 97Z" fill="#fbf2de"/></svg></span>
+</button><p class="dica">Tocca la lettera per aprirla</p></section>
+
+<style>
+.card{position:relative;width:min(80vw,calc(80vh*.64),430px);aspect-ratio:.64;perspective:1700px;transition:transform 1.4s}
+@keyframes sale{from{transform:translateY(24vh) scale(.6);opacity:0}}
+.dentro,.cop,.cop>*{position:absolute;inset:0;border-radius:6px}
+.dentro{background:var(--paper);box-shadow:0 20px 50px #0008;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,16px);padding:7%;text-align:center;font-size:clamp(18px,3vh,24px);line-height:1.35}
+.dentro h2{color:var(--red);font-size:clamp(30px,5vh,44px)}
+.cop{transform-style:preserve-3d;transform-origin:left;transition:transform 1.5s cubic-bezier(.6,.05,.25,1)}
+.cop>*{backface-visibility:hidden}
+.fronte{container-type:inline-size;background:var(--paper) url(personaggi.jpg) center 80%/cover;border:10px solid var(--paper);outline:2px solid var(--red);outline-offset:-16px;box-shadow:0 20px 50px #0008}
+.fronte h1{padding-top:12%;text-align:center;color:var(--red);font-size:14.5cqw}
+#s1{z-index:2;transition:transform .9s ease-in,opacity .9s}
+.fronte button{animation:app .5s .2s both;position:absolute;left:50%;top:33%;transform:translateX(-50%);white-space:nowrap}
+.retro{transform:rotateY(180deg);background:#eadbb9}
+.ap .cop{transform:rotateY(-168deg);pointer-events:none}
+.card.ap.giu{transform:translateY(19vh)}
+@media(min-width:760px){.card.ap{transform:translateX(48%)}.card.ap.giu{transform:translate(48%,19vh)}}
+.pt #s1{pointer-events:none}.gr #s1{transform:translateY(110vh);opacity:0}
+</style>
+<section id="s1" class="pieno" hidden><div class="card" id="card">
+<div class="dentro" id="dentro" inert><h2>Caro Paseo,</h2>
+<p>di solito sei tu quello dei regali all’ultimo minuto. Ogni anno la stessa suspense, ogni anno arrivi sul filo.</p>
+<p>Quest’anno il regalo in ritardo è il tuo. Vendetta? Macché: è del tutto casuale.</p>
+<p>Mentre lo aspetti, però, qui dietro c’è una cosa per te.</p></div>
+<div class="cop" id="cop"><div class="fronte"><h1>Buon Natale Paseo</h1><button id="apri">Apri il biglietto</button></div><div class="retro"></div></div>
+</div></section>
+
+<p class="tocca" id="tocca" hidden><span>Tocca il gratta e vinci</span></p>
+<main id="s2" hidden>
+<style>
+#s2{position:relative}
+.scena{height:100dvh;display:grid;place-items:center;padding:8px}
+.t{position:relative;display:flex;flex-direction:column;width:min(100%,430px);height:min(100%,760px);background:var(--sea);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px #0007;color:#fff;font-family:"Lilita One",Impact,sans-serif}
+.testa{position:relative;flex:0 0 17%;overflow:hidden}.testa svg{position:absolute;inset:0;width:100%;height:100%}
+.testa h2{position:absolute;left:5%;top:12%;font:400 clamp(27px,5.4dvh,42px)/.92 "Lilita One",Impact,sans-serif;color:#fff;text-shadow:0 2px 0 #b8431f,0 4px 0 #0002}
+.gioco{flex:3.1 1 0;min-height:0;display:flex;flex-direction:column;margin:0 8px 7px;border-radius:9px;padding:7px 9px 9px;background:#fff3cf;color:#17424a}.gioco+.gioco{flex-grow:2.35}
+.gioco h3{font:400 clamp(17px,2.7dvh,21px)/1.1 "Lilita One",Impact,sans-serif;color:#c93a22}
+.gioco>p{font:clamp(14px,2dvh,16px)/1.2 "Patrick Hand",system-ui,sans-serif}
+.gioco h4{margin:4px 0 3px;font-weight:400;font-size:14px;line-height:1.1}
+.r{flex:2 1 0;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}#g0{flex-grow:1}.r3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px}
+.c{position:relative;border-radius:7px;background:#fff;overflow:hidden;text-align:center;display:grid;place-content:center;min-height:0;box-shadow:inset 0 0 0 2px #e8c96d;user-select:none;-webkit-user-select:none}
+.c b{font-weight:400;font-size:clamp(20px,3.8dvh,30px);line-height:1}
+.c small{font:13px/1.05 "Patrick Hand",system-ui,sans-serif;padding:0 3px}
+.r3 .c svg{display:block;height:clamp(26px,5.4dvh,46px);width:auto;margin:auto}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pr img[src^=v]{object-position:22% 50%}.c img[src^=p]{object-position:45% 14%}.pr img[src^=p]{object-fit:contain;background:#fdfcfa}
+.c canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .4s}
+.c.ok canvas{opacity:0;pointer-events:none}
+.c.win::after{content:"";position:absolute;inset:0;border:3px solid #c93a22;border-radius:7px}
+.senza{flex:none;background:none;color:#fff;font-size:15px;min-height:36px;text-decoration:underline;text-underline-offset:3px;padding:2px 8px 6px}
+#prendi{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:12px;z-index:3}
+.tocca{position:fixed;z-index:3;left:0;right:0;bottom:3vh;text-align:center;font-size:20px;animation:app .5s 1.2s both;pointer-events:none}.tocca span{display:inline-block;background:var(--red);color:#fff;border-radius:30px;padding:9px 22px;box-shadow:0 4px 14px #0006}
+.fine{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:14px 16px 30px}
+.fine .v{background:none;text-decoration:underline;text-underline-offset:4px}
+</style>
+<div class="scena"><article class="t" id="ticket" tabindex="-1"><button id="prendi" aria-label="Prendi il gratta e vinci"></button>
+<div class="testa"><svg viewBox="0 0 580 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="#ff7a3c"/><stop offset="1" stop-color="#ffd34a"/></linearGradient><linearGradient id="ma" x2="0" y2="1"><stop stop-color="#37c3c4"/><stop offset="1" stop-color="#0f8f98"/></linearGradient></defs><path fill="url(#ci)" d="M0 0h580v180H0z"/><circle cx="420" cy="150" r="62" fill="#fff0b8"/><path fill="url(#ma)" d="M0 152h580v98H0z"/><path d="M362 166h116M378 180h84M392 194h56" stroke="#fff0b8" stroke-width="5" stroke-linecap="round"/><path d="M300 250q60-52 160-46 80 4 120-18v64z" fill="#f7dfa0"/><path d="M536 214q-2-70-26-116" stroke="#7a4a2c" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M510 100q-40-30-72 2 38-10 72-2M510 100q-22-50-62-46 40 10 62 46M510 100q8-50 50-54-34 20-50 54M510 100q46-22 72 14-34-18-72-14" fill="#1f7a56"/><g transform="translate(366 176)"><path d="M34 0v-16h36V0" fill="none" stroke="#5b2a1d" stroke-width="7"/><rect width="104" height="66" rx="8" fill="#b3262c"/><path d="M0 44h104v14a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#8f1b22"/><path d="M18 0h10v66H18zM76 0h10v66H76z" fill="#ffd34a"/><circle cx="52" cy="27" r="11" fill="#fff3cf"/></g><g transform="translate(300 34) rotate(-10)" fill="#fff"><path d="M0 16q40-12 86-8 14 2 14 8t-14 7Q40 28 0 16z"/><path d="m44 14 22-26h10l-8 26zM44 20l22 22h10l-8-22zM6 14-6-2h9l16 14z"/></g></svg><h2>Turista<br>per sempre</h2></div>
+<section class="gioco"><h3>Gioco 1</h3><p>Gratta i numeri. Se trovi un regalo, il regalo è tuo.</p><h4>Numeri vincenti</h4><div class="r" id="g0"></div><h4>I tuoi numeri</h4><div class="r" id="g1"></div></section>
+<section class="gioco"><h3>Gioco 2</h3><p>Trova due simboli uguali e il premio è tuo.</p><div class="r r3" id="g2"></div></section>
+<button class="senza" id="z1">Scopri tutto senza grattare</button>
+</article></div>
+<div class="fine"><button id="vg" hidden>Vai alla guida</button><button class="v" id="reset">Ricomincia dalla lettera</button></div>
+
+<style>
+#guida{--b:#0a4a8f;--o:#e8552d;background:#fff;color:#16202b;font:17px/1.55 "Libre Franklin",system-ui,sans-serif}
+#guida h2,#guida h3,#guida h4{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.cope{position:relative;min-height:min(92dvh,720px);display:flex;align-items:flex-end;background:#36222c url(torre.jpg) 34% center/cover}
+.cope div{background:var(--b);color:#fff;padding:22px max(5vw,20px) 24px;width:min(100%,560px)}
+.cope h2{font-size:clamp(56px,15vw,104px);line-height:.9;letter-spacing:-.045em}.cope p{font-size:19px;line-height:1.35;margin-top:12px}.cope b{display:block;margin-top:8px}
+.w{max-width:1120px;margin:auto;padding:clamp(30px,5vw,60px) max(5vw,18px)}
+.w>h3{font-size:clamp(30px,5.4vw,46px);color:var(--b);margin-bottom:8px}.w>p{max-width:62ch}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 24px;margin-top:26px}
+@media(min-width:900px){.f{grid-template-columns:repeat(6,minmax(0,1fr))}.f figure{grid-column:span 2}.f figure:nth-child(n+5){grid-column:span 3}.f figure:nth-child(n+5) img{aspect-ratio:1.9}}
+figure{margin:0}.f img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.f figure.largo{grid-column:1/-1}.largo img{aspect-ratio:2.6}
+figcaption h4{font-size:24px;margin:12px 0 4px}figcaption span{color:var(--o);font-weight:600;font-size:15px}
+.giorni{background:var(--b);color:#fff}.giorni .w>h3{color:#fff}
+ol{list-style:none;margin:22px 0 0;padding:0}ol li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 26px;padding:16px 0;border-top:1px solid #ffffff55}
+ol b{font-size:20px;font-weight:800;line-height:1.2}@media(max-width:600px){ol li{grid-template-columns:minmax(0,1fr)}.largo img{aspect-ratio:1.6}}
+ol .comp{background:#ffd34a;color:#16202b;margin-inline:-14px;padding:20px 14px;border-radius:6px;border-top:0}ol .comp+li{border-top:0}
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px clamp(24px,5vw,60px)}
+.col h3{font-size:30px;color:var(--b)}dl{margin:0}dt{font-weight:800;margin-top:14px}dd{margin:1px 0 0}
+.cibo{background:#fff}.cibo .w>h3:first-child{font-size:clamp(30px,5.4vw,46px)}
+#guida .sez{font-size:26px;color:var(--o);margin:36px 0 14px}
+.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:26px 20px}.p img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.p img[src^=midus]{object-position:50% 45%}
+#guida .cin{margin-top:34px;font-size:20px}.cin b{color:var(--b);font-weight:800}
+@media(max-width:600px){.p{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.p img{aspect-ratio:1}.p p{font-size:15px;line-height:1.42}.p h4{font-size:19px}}
+.uz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--o);color:#fff}
+.uz img{display:block;width:100%;height:100%;max-height:560px;object-fit:cover}.uz div{align-self:center;padding:clamp(28px,5vw,60px) max(5vw,20px)}
+.uz h3{font-size:clamp(32px,5vw,50px)}.uz p{margin-top:14px;font-size:19px;color:#fff}
+.firma{text-align:center;font:700 clamp(34px,6vw,50px)/1.1 "Mountains of Christmas",Georgia,serif;color:var(--red);padding:52px 16px 30px}
+.cred{font-size:13px;color:#56616d;max-width:1120px;margin:auto;padding:0 max(5vw,18px) 34px}.cred a{color:inherit}
+</style>
+<section id="guida" hidden>
+<header class="cope"><div><h2 id="tg" tabindex="-1">Lituania</h2><p>Kaunas, Vilnius e Trakai in cinque giorni<b>31 marzo – 4 aprile 2027</b>Con il tuo compleanno in mezzo</p></div></header>
+<div class="w"><h3>Da non perdere</h3><p>Tetti rossi, chiese barocche, un castello in mezzo al lago e una repubblica di artisti. Ecco le cose che vedremo.</p>
+<div class="f">
+<figure class="largo"><img src="vilnius.jpg" alt="Tetti rossi e chiesa bianca nel centro di Vilnius"><figcaption><h4>Il centro storico di Vilnius</h4><span>Vilnius, patrimonio UNESCO</span><p>Si gira tutto a piedi. Il panorama migliore è dal campanile di San Giovanni, 68 metri, dentro l’università.</p></figcaption></figure>
+<figure><img src="cattedrale.jpg" alt="Cattedrale di Vilnius con il campanile"><figcaption><h4>La cattedrale e la torre</h4><span>Vilnius</span><p>La grande piazza bianca, poi una breve salita alla torre di Gediminas, quella in copertina.</p></figcaption></figure>
+<figure><img src="santanna.jpg" alt="Chiesa di Sant’Anna in mattoni rossi" style="object-position:50% 20%"><figcaption><h4>Sant’Anna</h4><span>Vilnius</span><p>Gotico in mattoni rossi, arrivato quasi intatto dalla fine del Quattrocento.</p></figcaption></figure>
+<figure><img src="trakai.jpg" alt="Castello di Trakai sul lago" style="object-position:70% 80%"><figcaption><h4>Il castello di Trakai</h4><span>A circa mezz’ora di treno da Vilnius</span><p>Un castello su un’isola in mezzo al lago. All’uscita, un kibinas caldo.</p></figcaption></figure>
+<figure><img src="kaunas.jpg" alt="Castello di Kaunas"><figcaption><h4>Il castello di Kaunas</h4><span>Kaunas</span><p>Torre in mattoni e tetto a punta, vicino a dove si incontrano i due fiumi.</p></figcaption></figure>
+<figure><img src="municipio.jpg" alt="Municipio bianco di Kaunas" style="object-position:50% 45%"><figcaption><h4>Il Cigno Bianco</h4><span>Kaunas</span><p>È il soprannome del vecchio municipio, nella piazza della città vecchia.</p></figcaption></figure>
+</div></div>
+<div class="giorni"><div class="w"><h3>Cinque giorni</h3><ol>
+<li><b>Mercoledì 31 marzo</b><span>Kaunas: castello, città vecchia e prima cena lituana.</span></li>
+<li><b>Giovedì 1 aprile</b><span>Treno per Vilnius al mattino, poi la festa a Užupis.</span></li>
+<li class="comp"><b>Venerdì 2 aprile<br>Il tuo compleanno!</b><span>Ti svegli a Vilnius: cattedrale, torre di Gediminas, Sant’Anna e Porta dell’Aurora. La sera si brinda a te, Paseo.</span></li>
+<li><b>Sabato 3 aprile</b><span>Gita a Trakai: castello, lago e kibinai.</span></li>
+<li><b>Domenica 4 aprile</b><span>Ultimo giro, un šakotis in valigia e si torna.</span></li></ol></div></div>
+<section class="cibo"><div class="w"><h3>Mangiare e bere</h3><p>Patate, segale, barbabietola e miele. A dieta ci pensiamo al ritorno.</p><h3 class="sez">A tavola</h3><div class="p"><figure><img src="cepelinai.jpg" alt="Cepelinai con salsa e aneto" loading="lazy"><figcaption><h4>Cepelinai</h4><p>Gnocconi di patate ripieni di carne, a forma di dirigibile. Uno riempie, due stendono.</p></figcaption></figure><figure><img src="zuppa.jpg" alt="Zuppa fredda rosa con uovo, patata e birra" loading="lazy"><figcaption><h4>Šaltibarščiai</h4><p>Zuppa fredda di barbabietola e kefir, rosa shocking. Si mangia con le patate calde a parte.</p></figcaption></figure></div><h3 class="sez">Street food e mercati</h3><div class="p"><figure><img src="kibinai.jpg" alt="Cesto di kibinai" loading="lazy"><figcaption><h4>Kibinai</h4><p>Fagottini ripieni di carne e cipolla, la specialità dei caraiti di Trakai. Si mangiano con le mani.</p></figcaption></figure><figure><img src="pane.jpg" alt="Bastoncini di pane nero fritto con formaggio e salsa" loading="lazy"><figcaption><h4>Kepta duona</h4><p>Bastoncini di pane nero fritti e strofinati con l’aglio. Lo spuntino ufficiale da birra.</p></figcaption></figure><figure><img src="sakotis.jpg" alt="Preparazione dello šakotis allo spiedo sul fuoco" loading="lazy"><figcaption><h4>Šakotis</h4><p>Il dolce ad albero, cotto a gocce su uno spiedo davanti al fuoco. Qui in una festa a Kaunas.</p></figcaption></figure><figure><img src="mercato.jpg" alt="Banco di frutta al mercato Halės" loading="lazy"><figcaption><h4>Mercato Halės</h4><p>Il più antico mercato di Vilnius ancora aperto, in un edificio del 1906: pane, formaggi, affumicati e banchi per mangiare.</p></figcaption></figure></div><h3 class="sez">Da bere</h3><div class="p"><figure><img src="gira.jpg" alt="Boccale di kvas scuro" loading="lazy"><figcaption><h4>Gira</h4><p>Il kvas lituano: pane di segale fermentato, scuro, frizzante e quasi analcolico.</p></figcaption></figure><figure><img src="midus.jpg" alt="Calice di idromele ambrato" loading="lazy"><figcaption><h4>Midus</h4><p>L’idromele, vino di miele. Il brindisi giusto per il 2 aprile.</p></figcaption></figure></div><p class="cin"><b>Į sveikatą!</b> Si dice così, “salute”, anche con una birra lituana: alus.</p></div></section>
+<div class="uz"><img src="uzupis.jpg" alt="Angelo con la tromba, simbolo di Užupis"><div><h3>Il primo aprile saremo in un’altra repubblica</h3><p>Užupis, il quartiere degli artisti di Vilnius, si è proclamato indipendente il 1° aprile 1997, con presidente, moneta e inno. Il giorno in cui ci andiamo compie trent’anni. Questa sì che è del tutto casuale.</p></div></div>
+<div class="w col">
+<div><h3>Se avanza tempo</h3><dl><dt>Laisvės alėja, Kaunas</dt><dd>Un viale tutto pedonale lungo circa 1,7 km.</dd><dt>Funicolare di Žaliakalnis, Kaunas</dt><dd>In servizio dal 1931. In cima c’è la basilica della Resurrezione, bianca e modernista, con terrazza sul tetto.</dd><dt>Museo dei Diavoli, Kaunas</dt><dd>Circa tremila diavoli da tutto il mondo.</dd><dt>Porta dell’Aurora, Vilnius</dt><dd>L’unica rimasta delle vecchie mura.</dd></dl></div>
+<div><h3>Da sapere</h3><dl><dt>Soldi e documenti</dt><dd>C’è l’euro e basta la carta d’identità valida per l’espatrio.</dd><dt>Orologio</dt><dd>Un’ora avanti rispetto all’Italia.</dd><dt>Tra Kaunas e Vilnius</dt><dd>In treno, circa un’ora e mezza o meno.</dd><dt>Valigia</dt><dd>Fa ancora freddo: giacca pesante, sciarpa e scarpe comode.</dd></dl></div>
+</div>
+<p class="firma">Buon Natale, Paseo.<br>Il tuo Paseo</p>
+<p class="cred">Foto, ridimensionate: <a href="https://www.flickr.com/photos/112693323@N04/13953258165">torre di Gediminas</a>, Mantas Volungevicius; <a href="https://www.flickr.com/photos/67975030@N00/9651321103">cattedrale</a> e <a href="https://www.flickr.com/photos/67975030@N00/9651400363">Užupis</a>, Bernt Rostad; <a href="https://www.flickr.com/photos/39612647@N03/5975740504">Kaunas</a>, tjsalo; <a href="https://www.flickr.com/photos/48849232@N05/4560232574">municipio</a>, Christophe Goessen; <a href="https://www.flickr.com/photos/10807466@N03/4956962740">Trakai</a>, Charlie Phillips (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <a href="https://www.flickr.com/photos/54549113@N00/53115842587">Sant’Anna</a>, Haydn Blackey (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). <a href="https://www.flickr.com/photos/7361952@N03/15282897701">Tetti di Vilnius</a>, histogram_man (CC0). Cibo, foto ritagliate: <a href="https://commons.wikimedia.org/wiki/File:Ceepelinai_with_dills.jpg">cepelinai</a>, Jesús Corrius (CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:Kaunas_City_Birthday_2026_-_Woman_making_%C5%A1akotis_cake_(1).jpg">šakotis</a>, Bdx (CC0); <a href="https://commons.wikimedia.org/wiki/File:Ch%C5%82odnik_(Pu%C5%84sk).jpg">zuppa</a>, MOs810; <a href="https://commons.wikimedia.org/wiki/File:02021_0718_Lithuanian_pastries,_Kibinai.jpg">kibinai</a>, Silar; <a href="https://commons.wikimedia.org/wiki/File:Kepta_duona_Vilnius.jpg">pane fritto</a>, Superchilum; <a href="https://commons.wikimedia.org/wiki/File:Fruit_at_Hal%C4%97s_Market.jpg">mercato</a>, Sdkb; <a href="https://commons.wikimedia.org/wiki/File:2022-09-29_%D0%9A%D0%B5%D0%BB%D1%96%D1%85_%D1%96_%D0%BF%D0%BB%D1%8F%D1%88%D0%BA%D0%B0_%D0%B6%D1%8B%D1%82%D0%BD%D1%8F%D0%B3%D0%B0_%D0%BA%D0%B2%D0%B0%D1%81%D1%83_(%D0%9C%D0%B5%D0%BD%D1%81%D0%BA).jpg">kvas</a>, W; <a href="https://commons.wikimedia.org/wiki/File:Bochet.jpg">idromele</a>, The wub (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Profumo: immagine di prodotto Dior.</p>
+</section>
+</main>
+
+<style>
+#vin{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:#10241ad9;overflow:auto}
+.pr{position:relative;width:min(100%,420px);background:var(--paper);border-radius:10px;text-align:center;padding:20px 20px 24px;animation:sale .5s both}
+.pr img{object-fit:cover;display:block;width:100%;height:min(44vh,330px);border-radius:6px;margin-bottom:14px}
+.pr h2{color:var(--red);font-size:35px;margin-bottom:8px}.pr button{margin-top:16px}
+.k{position:fixed;top:-20px;width:9px;height:16px;animation:gi 3.4s linear both;pointer-events:none}
+@keyframes gi{to{transform:translateY(110vh) rotate(800deg)}}
+</style>
+<style>
+#rt{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:12px;background:#10241af2;overflow:auto}
+#rt>div{width:min(100%,420px);text-align:center;color:#fff6e2}
+#rt h2{font-size:clamp(32px,9vw,42px);color:var(--sun)}#rt p{font-size:20px;margin:8px 0 14px;min-height:29px}
+.giro{position:relative;width:min(100%,58dvh);margin:auto;padding-top:14px}.giro svg{display:block;width:100%}
+.giro::before{content:"";position:absolute;z-index:1;top:0;left:50%;margin-left:-16px;border:16px solid transparent;border-top:32px solid #fff6e2;border-bottom:0}
+.band{width:min(78%,290px);margin:6px auto 18px;border:6px solid #fff6e2;border-radius:4px;box-shadow:0 14px 30px #0007;animation:gonf .6s cubic-bezier(.3,1.4,.5,1) both}.band svg{display:block;width:100%}
+@keyframes gonf{from{transform:scale(.2);opacity:0}}
+.opz{display:grid;gap:11px}.opz button{width:100%;font-size:22px;min-height:54px;background:#fff6e2;color:var(--ink)}
+.opz button:disabled{opacity:.45;text-decoration:line-through;cursor:default}.opz .si{background:#2f9a5b;color:#fff}
+</style>
+<div id="rt" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div><h2 id="rh" tabindex="-1"></h2><p id="rp" aria-live="polite"></p><div id="rb"></div></div></div>
+<div id="vin" role="dialog" aria-modal="true" aria-labelledby="vt" hidden><div class="pr"><div id="vi"></div><h2 id="vt"></h2><p id="vd"></p><button id="vb"></button></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='paseo-natale-3',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PROF=`<img src="profumo.jpg" alt="Flacone di Dior Homme Sport">`,VIL=`<img src="vilnius.jpg" alt="Vilnius vista dall’alto">`;
+const L={t:'Viaggio',w:2,s:`<svg viewBox="0 0 120 84" aria-hidden="true"><path d="M44 22V10h32v12" fill="none" stroke="#5b2a1d" stroke-width="7"/><rect x="8" y="20" width="104" height="60" rx="8" fill="#b3262c"/><path d="M26 20h11v60H26zM83 20h11v60H83z" fill="#ffd34a"/><circle cx="60" cy="50" r="11" fill="#fff3cf"/></svg>`},ic=p=>`<svg viewBox="0 0 120 84" aria-hidden="true">${p}</svg>`;
+const n=(a,p)=>({h:`<b>${a}</b>${p?`<small>${p}</small>`:''}`});
+const D=[...[7,19,24,31].map(a=>n(a)),
+n(12,'mandarino'),n(3,'torrone'),n(28,'calzino'),n(41,'tombola'),n(16,'noce'),{h:PROF,w:1},n(35,'abbraccio'),n(9,'zero euro'),
+{t:'Cappello',s:ic('<path d="M30 60q2-46 32-44t30 44z" fill="#b3262c"/><rect x="22" y="56" width="78" height="17" rx="8" fill="#ece3d0"/><circle cx="62" cy="14" r="9" fill="#ece3d0"/>')},L,
+{t:'Ombrello',s:ic('<path d="M16 46a44 38 0 0 1 88 0z" fill="#0f8f98"/><path d="M60 8v60q0 10 10 8" fill="none" stroke="#4e2220" stroke-width="5"/>')},
+{t:'Palla di neve',s:ic('<circle cx="60" cy="38" r="32" fill="#bfe3ee"/><path d="M60 14 74 50H46z" fill="#1f7a56"/><path d="M34 62h52l8 16H26z" fill="#7a3b22"/>')},
+{t:'Calamita',s:ic('<path d="M28 12h20v32a12 12 0 0 0 24 0V12h20v34a32 32 0 0 1-64 0z" fill="#c93a22"/><path d="M28 12h20v12H28zM72 12h20v12H72z" fill="#cfd6da"/>')},L];
+const N=D.length;let S={p:0,r:Array(N).fill(0),v1:0,v2:0,v3:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('neve').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${i*37.7%100}%" cy="${i*61.3%100}%" r="${1.5+i%3}" fill="#fff" opacity="${.25+i%3*.18}"/>`).join('');
+const cell=(x,i)=>`<div class="c" id="c${i}">${x.h||x.s+`<small>${x.t}</small>`}<canvas aria-hidden="true"></canvas></div>`;
+[[0,4],[4,12],[12,N]].forEach(([a,b],g)=>$('g'+g).innerHTML=D.slice(a,b).map((x,i)=>cell(x,a+i)).join(''));
+const CV=D.map((_,i)=>$('c'+i).querySelector('canvas'));
+const foil=i=>{const c=CV[i],w=c.clientWidth,h=c.clientHeight;if(!w||S.r[i])return;const d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;
+ const x=c.getContext('2d',{willReadFrequently:true});x.scale(d,d);const g=x.createLinearGradient(0,0,w,h);[[0,'#a7adb5'],[.35,'#e4e7ea'],[.6,'#b7bdc5'],[1,'#dfe3e6']].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.translate(w/2,h/2);const u=Math.min(w,h)/70;x.scale(u*.9,u*.9);x.strokeStyle=x.fillStyle='#6b7480';x.lineWidth=3.5;x.lineCap='round';
+ if(i<4){x.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,r=k%2?9:21;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
+ else if(i<12){x.beginPath();x.arc(0,0,11,0,7);x.fill();for(let k=0;k<8;k++){const a=k*Math.PI/4;x.beginPath();x.moveTo(Math.cos(a)*16,Math.sin(a)*16);x.lineTo(Math.cos(a)*23,Math.sin(a)*23);x.stroke()}}
+ else{x.fillRect(-23,-11,46,30);x.strokeRect(-8,-19,16,8);x.fillStyle='#cdd2d8';x.fillRect(-14,-11,4,30);x.fillRect(10,-11,4,30)}};
+let wait=0;
+const show=k=>{const a=k===1;$('vi').innerHTML=a?PROF:VIL;$('vt').textContent=a?'Hai vinto il profumo!':'Si va in Lituania!';
+ $('vd').textContent=a?'Dior Homme Sport, 125 ml: il doppio di quello che avevi. È in viaggio, con molta calma. Ti ricorda qualcuno?':'Kaunas, Vilnius e Trakai, dal 31 marzo al 4 aprile 2027. E il 2 aprile festeggiamo lì il tuo compleanno!'+(S.v1?'':' Ma nel Gioco 1 c’è ancora un regalo da trovare!');
+ $('vb').textContent=a?(S.v3?'Apri la guida':S.v2?'E non è finita':'Continua a grattare'):S.v1?'Apri la guida':'Torna a grattare';$('vb').onclick=()=>{$('vin').hidden=true;if(S.v3&&S.v1)go()};$('vin').hidden=false;$('vb').focus({preventScroll:true});
+ if(!calm)for(let i=0;i<44;i++){const e=document.createElement('i');e.className='k';e.style.cssText=`left:${i*41%100}%;background:${['#b3262c','#ffd34a','#0f8f98','#fff'][i%4]};animation-delay:${i%11*.09}s;z-index:10`;document.body.append(e);setTimeout(()=>e.remove(),4600)}};
+// Ruota della fortuna: si ferma sempre sulla bandiera lituana, poi il quiz
+const FL=[['#fdb913','#006a44','#c1272d'],['|','#0055a4','#fff','#ef4135'],['#fff','#dc143c'],['|','#169b62','#fff','#ff883e'],['#111','#dd0000','#ffce00'],['|','#111','#fae042','#ed2939'],['#ed2939','#fff','#ed2939'],['#ae1c28','#fff','#21468b']];
+const flag=(f,x,y,w,h)=>{const v=f[0]==='|',c=v?f.slice(1):f,k=c.length;return c.map((q,i)=>v?`<rect x="${x+i*w/k}" y="${y}" width="${w/k+.3}" height="${h}" fill="${q}"/>`:`<rect x="${x}" y="${y+i*h/k}" width="${w}" height="${h/k+.3}" fill="${q}"/>`).join('')};
+const ruota=()=>{if(!$('rt').hidden)return;$('rh').textContent='Hai vinto un viaggio!';$('rp').textContent='Il 2 aprile, per il tuo compleanno, saremo in viaggio. Ma dove? Decide la ruota…';
+ const X=(a,q)=>`${(Math.sin(a)*q).toFixed(2)} ${(-Math.cos(a)*q).toFixed(2)}`,A=Math.PI/8;
+ $('rb').innerHTML=`<div class="giro"><svg viewBox="-160 -160 320 320" role="img" aria-label="Ruota con otto bandiere"><circle r="156" fill="#7a1420"/><g id="gg">${FL.map((f,i)=>`<g transform="rotate(${i*45})"><path d="M0 0L${X(-A,144)}A144 144 0 0 1 ${X(A,144)}Z" fill="${['#b3262c','#fff3cf','#0f8f98','#ffd34a'][i%4]}" stroke="#7a1420" stroke-width="2"/><rect x="-32" y="-127" width="64" height="44" rx="2" fill="#fff"/>${flag(f,-30,-125,60,40)}<circle cy="-150" r="4" fill="#ffd34a"/></g>`).join('')}</g><circle r="30" fill="#7a1420"/><circle r="23" fill="#ffd34a"/><path d="M0-15 4.4-4.6 15-4.6 6.6 2.6 9.6 13 0 6.6-9.6 13-6.6 2.6-15-4.6-4.4-4.6Z" fill="#b3262c"/></svg></div>`;
+ $('rt').hidden=false;$('rh').focus({preventScroll:true});$('gg').style.transformOrigin='0 0';
+ $('gg').animate([{transform:'rotate(90deg)'},{transform:'rotate(2172deg)'}],{duration:calm?600:6000,easing:'cubic-bezier(.12,.6,.12,1)',fill:'forwards'}).onfinish=()=>setTimeout(quiz,calm?300:1100)};
+const quiz=()=>{$('rh').textContent='La riconosci?';$('rp').textContent='Di quale Paese è questa bandiera?';
+ $('rb').innerHTML=`<div class="band"><svg viewBox="0 0 150 90" role="img" aria-label="Bandiera a tre strisce orizzontali: gialla, verde e rossa">${flag(FL[0],0,0,150,90)}</svg></div><div class="opz">${['Lettonia','Lituania','Estonia'].map((x,i)=>`<button id="q${i}">${x}</button>`).join('')}</div>`;
+ [0,1,2].forEach(i=>$('q'+i).onclick=()=>{if(i!==1){$('q'+i).disabled=true;$('rp').textContent=i?'No, l’Estonia è blu, nera e bianca. Riprova!':'Quasi! È la sua vicina di casa. Riprova!';return}
+  if(S.v3)return;S.v3=1;save();$('q1').className='si';$('rp').textContent='Esatto!';setTimeout(()=>{$('rt').hidden=true;paint();show(2)},900)})};
+const go=()=>{$('guida').hidden=false;$('guida').scrollIntoView({behavior:calm?'auto':'smooth'});$('tg').focus({preventScroll:true})};
+const later=k=>{setTimeout(()=>{if(!$('vin').hidden){later(k);return}k===2?ruota():show(k)},650)};
+const paint=()=>{const p=S.p;$('s0').hidden=p>0;$('s1').hidden=p<1||p>2;$('s2').hidden=p<3;$('tocca').hidden=true;$('prendi').hidden=p>2;document.body.className='';$('card').classList.toggle('ap',p===2);$('card').classList.remove('giu');$('dentro').inert=p!==2;$('cop').inert=p===2;
+ D.forEach((x,i)=>{const c=$('c'+i);c.classList.toggle('ok',!!S.r[i]);c.classList.toggle('win',!!(S.r[i]&&x.w))});$('guida').hidden=!S.v3;$('vg').hidden=!S.v2;$('vg').textContent=S.v3?'Vai alla guida':'Gira la ruota';$('z1').hidden=S.r.every(Boolean);
+ clearTimeout(tm);if(p===2)tm=setTimeout(peek,calm?6000:10500)};
+// Il gratta e vinci sale da dietro il biglietto, dopo il tempo di lettura
+let tm=0,an=null;
+const peek=()=>{if(S.p!==2||document.body.classList.contains('pt'))return;$('s2').hidden=false;scrollTo(0,0);document.body.className='pt';document.body.style.overflow='hidden';$('card').classList.add('giu');$('tocca').hidden=false;
+ const c=$('card').getBoundingClientRect(),w=innerWidth,h=innerHeight,k=Math.min(.62,c.height*.86/$('ticket').offsetHeight),dx=w<760?0:$('card').offsetWidth*.48,H=$('ticket').offsetHeight*k,up=22+H/2-h/2;
+ an=$('ticket').animate([{transform:`translate(${dx}px,${h*.08}px) scale(${k})`},{transform:`translate(${dx}px,${up}px) scale(${k}) rotate(-5deg)`}],{duration:calm?1:1500,easing:'cubic-bezier(.3,.9,.4,1)',fill:'both'});
+ $('prendi').focus({preventScroll:true})};
+const take=()=>{if(!an||document.body.classList.contains('gr'))return;document.body.classList.add('gr');$('tocca').hidden=true;const f=getComputedStyle($('ticket')).transform;an.cancel();an=$('ticket').animate([{transform:f},{transform:'none'}],{duration:calm?1:950,easing:'cubic-bezier(.3,1,.4,1)'});
+ an.onfinish=()=>{an=null;S.p=3;document.body.style.overflow='';save();paint();$('ticket').focus({preventScroll:true})}};
+const done=i=>{if(S.r[i])return;S.r[i]=1;let k=0;if(!S.v1&&S.r[9]){S.v1=1;k=1}if(!S.v2&&S.r[13]&&S.r[17]){S.v2=1;k=2}paint();save();if(k)later(k)};
+const check=i=>{const c=CV[i];if(S.r[i]||!c.width)return;const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let z=0,t=0;for(let k=3;k<a.length;k+=4*37){t++;if(a[k]<40)z++}if(z/t>.5)done(i)};
+let on=0,last=null,hit=new Set(),m=0;
+const rub=e=>{const p=[e.clientX,e.clientY],q=last||p;CV.forEach((c,i)=>{if(S.r[i])return;const b=c.getBoundingClientRect();if(Math.max(p[0],q[0])<b.left-14||Math.min(p[0],q[0])>b.right+14||Math.max(p[1],q[1])<b.top-14||Math.min(p[1],q[1])>b.bottom+14)return;
+ const x=c.getContext('2d'),d=c.width/b.width;x.save();x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='destination-out';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(q[0]-b.left,q[1]-b.top);x.lineTo(p[0]-b.left+.1,p[1]-b.top);x.stroke();x.restore();hit.add(i)});last=p};
+const test=()=>{[...hit].forEach(check);hit.clear()};
+CV.forEach(c=>c.onpointerdown=e=>{on=1;last=null;rub(e)});
+addEventListener('pointermove',e=>{if(on){rub(e);if(++m%10===0)test()}});
+['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>{if(on){on=0;test()}}));
+let W=0;const ro=new ResizeObserver(()=>{const w=$('ticket').clientWidth+'x'+$('ticket').clientHeight;if($('ticket').clientWidth&&w!==W){W=w;D.forEach((_,i)=>foil(i))}});ro.observe($('ticket'));
+$('busta').onclick=()=>{const b=$('busta');if(b.classList.contains('aperta'))return;b.classList.add('aperta');
+ // esce coricato, poi ruota in verticale mentre la busta cade
+ setTimeout(()=>{const f=$('foglio').getBoundingClientRect();$('s1').hidden=false;const c=$('card').getBoundingClientRect(),k=f.width/c.height;b.classList.add('via');
+  const a=$('card').animate([{transform:`translate(${f.left+f.width/2-c.left-c.width/2}px,${f.top+f.height/2-c.top-c.height/2}px) rotate(-90deg) scale(${k})`},{transform:'none'}],{duration:calm?1:1500,easing:'cubic-bezier(.45,0,.2,1)'});
+  a.onfinish=()=>{S.p=1;save();paint();$('apri').focus({preventScroll:true})}},calm?50:1650)};
+$('apri').onclick=()=>{S.p=2;save();paint()};
+$('dentro').onclick=peek;$('prendi').onclick=take;
+const all=(a,b)=>{for(let i=a;i<b;i++)done(i)};$('z1').onclick=()=>all(0,N);
+$('vg').onclick=()=>S.v3?go():ruota();addEventListener('keydown',e=>{if(e.key==='Escape')$('vin').hidden=true});
+$('reset').onclick=()=>{S={p:0,r:Array(N).fill(0),v1:0,v2:0,v3:0};W=0;save();$('busta').classList.remove('aperta','via');paint();scrollTo(0,0)};
+const start=d=>{let o=d&&d.r?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&Array.isArray(o.r)&&o.r.length===N)S=o;paint();if(S.p===3&&S.v2&&!S.v3)later(2)};
+paint();const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
