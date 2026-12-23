@@ -58,7 +58,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes luce{0%{opacity:0;transform:scaleY(.1)}35%{opacity:1;transform:scaleY(1.05)}100%{opacity:.62;transform:none}}
 #luce{transform-origin:50% 100%}
 .cop{position:absolute;height:auto;pointer-events:none}
-#gio.fine .sp{opacity:0!important}#gio.fine #dono{opacity:1;animation:su .7s cubic-bezier(.3,1.6,.5,1)}
+#chino{position:absolute;left:calc(-10.33*var(--u));bottom:calc(-.6*var(--u));width:calc(27.09*var(--u));opacity:0;transform-origin:40% 100%}#gio.chino #chino{opacity:1;animation:giu .45s cubic-bezier(.3,1.4,.5,1)}@keyframes giu{0%{transform:scale(.94,1.22)}100%{transform:none}}
+#pila{left:calc(1068.38*var(--u));bottom:calc(13.27*var(--u));width:calc(10.37*var(--u));visibility:hidden}.posati #pila{visibility:visible}
+#gio.chino .sp,#gio.fine .sp{opacity:0!important}#gio.fine #dono{opacity:1;animation:su .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes su{0%{transform:scale(.7,1.1)}100%{transform:none}}
 #omb{position:absolute;bottom:-2.5%;left:0;width:calc(18*var(--u));height:calc(2*var(--u));margin-left:calc(-9*var(--u));border-radius:50%;background:#1a121033}
 .lamp{height:52%;bottom:9%}
@@ -77,7 +79,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="w" id="tre"><div id="treno"><img src="treno.webp" alt=""><div id="ntr"></div><div id="fin"><img src="seduto.webp" alt="Giovanni guarda fuori dal finestrino"></div></div></div>
 <div class="w" id="gen"></div>
 <div id="luce"></div>
-<div id="gio"><div id="omb"></div><div class="sp" id="c1" role="img" aria-label="Giovanni corre"></div><div class="sp" id="c2"></div><button id="dono" tabindex="-1" aria-label="Apri il pacchetto"><img src="dono.webp" alt=""><img id="ap" src="aperto.webp" alt=""></button></div>
+<div id="gio"><div id="omb"></div><div class="sp" id="c1" role="img" aria-label="Giovanni corre"></div><div class="sp" id="c2"></div><img id="chino" src="chino.webp" alt=""><button id="dono" tabindex="-1" aria-label="Apri il pacchetto"><img src="dono.webp" alt=""><img id="ap" src="aperto.webp" alt=""></button></div>
+<div class="w" id="pil"><img id="pila" src="pila.webp" alt=""></div>
 <div class="w" id="pri"></div>
 <div id="buio"></div>
 <canvas id="neve"></canvas>
@@ -133,7 +136,7 @@ metti('lon',[['lontano',-.3,.27,.36],['lontano',1.4,.27,.36,1],['lontano',3.1,.2
 metti('cam',[['campagna',1.62,.48,.18],['campagna',3.44,.48,.18,1],['campagna',5.26,.48,.18],['campagna',7.08,.48,.18,1]]);
 metti('vie',[['cipresso',2.62,.6,.17],['case',-.15,.53,.165],['negozi',1.32,.53,.165],['ulivo',2.72,.42,.165]]);
 metti('sta',[['cipresso',9.38,.5,.17],['cipresso',11,.5,.17],['cipresso',11.14,.42,.17],['stazione',9.5,.5,.165],['ulivo',11.2,.4,.165]]);
-metti('gen',[['gente1',9.78,.24,.165],['gente3',10.12,.28,.165],['gente2',10.33,.24,.165],['gente4',10.83,.24,.165],['valigie',11.2,.15,.16]]);
+metti('gen',[['gente1',9.78,.24,.165],['gente3',10.12,.28,.165],['gente2',10.33,.24,.165],['gente4',10.93,.24,.165],['valigie',11.2,.15,.16]]);
 metti('pri',[['ulivo',5.9,.62,-.1],['cipresso',7.1,.8,-.12],['cipresso',7.3,.7,-.12],['ulivo',9.4,.6,-.12],['cipresso',11,.8,-.14]]);
 const terra=[['a',-1,4.05],['c',9.5,3.5],['b',2.98,6.6]];
 $('terra').innerHTML=terra.map(([c,x,w])=>`<div class="${c}" style="left:calc(${x*100}*var(--u));width:calc(${w*100}*var(--u))"></div>`).join('');
@@ -145,7 +148,7 @@ const size=()=>{W=v.clientWidth;H=v.clientHeight;v.style.setProperty('--u',H/100
  $('dono').style.marginLeft=-g*1.135*400/835/2+'px';
  cv.width=W;cv.height=H};
 const cv=$('neve'),cx=cv.getContext('2d'),fl=Array.from({length:80},()=>[Math.random(),Math.random(),1+Math.random()*2.6,.4+Math.random(),Math.random()*6]);
-let pos=0,inerzia=0,tieni=false,cur=0,last=0,fase=0,fermo=0,verso=1,fine=false,aperto=0,tA=0,visto=0;
+let pos=0,inerzia=0,tieni=false,cur=0,last=0,fase=0,fermo=0,verso=1,fine=false,aperto=0,tA=0,arrivo=false,tF=0,visto=0;
 const X=(e,t)=>e.style.transform=`translate3d(${t.toFixed(2)}px,0,0)`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const draw=t=>{
@@ -158,7 +161,7 @@ const draw=t=>{
  const giu=lin(P,FERMA,FERMA+.55),gx=P<SALE?P:P<FERMA?SALE:P<FERMA+.55?(SALE+CORSA)+(P-(SALE+CORSA))*(giu*giu*(3-2*giu)):P;
  const camx=P-off,s=H;
  X($('nuv'),-camx*.1*s-t*.004);X($('lon'),-camx*.22*s);X($('cam'),-camx*.62*s);
- for(const k of['vie','terra','sta','gen'])X($(k),-camx*s);
+ for(const k of['vie','terra','sta','gen','pil'])X($(k),-camx*s);
  X($('pri'),-(camx+(camx-5.5)*.55)*s);
  const tx=3.2+clamp(P-PARTE,0,CORSA),corre=P>PARTE&&P<FERMA&&Math.abs(d)>.0003;
  $('tre').style.transform=`translate3d(${((tx-camx)*s).toFixed(2)}px,${corre?(Math.sin(P*70)*H*.0016).toFixed(2):0}px,0)`;
@@ -179,9 +182,10 @@ const draw=t=>{
  // testi
  T.forEach((e,i)=>{const u=testi[i][0],r=i===T.length-1?.42:.4,q=P-u;let o=1-lin(Math.abs(q),r*.55,r);if(aperto)o=0;e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=`translate3d(${(-q*Math.min(W,H)*.85).toFixed(1)}px,0,0)`});
  // finale
- const ora=P>FINE-.012;if(ora!==fine){fine=ora;gi.classList.toggle('fine',fine);$('dono').tabIndex=fine?0:-1;if(!fine&&aperto)richiudi()}
+ const arr=P>FINE-.012;if(arr!==arrivo){arrivo=arr;tF=t;gi.classList.toggle('chino',arr)}
+ const ora=arr&&t-tF>1050;if(ora!==fine){fine=ora;gi.classList.toggle('chino',arr&&!ora);gi.classList.toggle('fine',fine);v.classList.toggle('posati',fine);$('dono').tabIndex=fine?0:-1;if(!fine&&aperto)richiudi()}
  if(Math.abs(d)>.0005)visto=t;
- const h=$('hint'),mostra=aperto?tA&&t-tA>7500:fine||P<START+.12||t-visto>1600;h.style.opacity=mostra||tieni?1:0;h.style.visibility=mostra||tieni?'visible':'hidden';const te=aperto?'Rivedi il viaggio':fine?'Tocca il pacchetto':tieni||P>=START+.12?'Tieni premuto per correre':'Scorri a destra e seguimi';if($('ht').textContent!==te)$('ht').textContent=te;h.querySelector('svg').style.display=fine?'none':'';
+ const h=$('hint'),mostra=aperto?tA&&t-tA>7500:arrivo?fine&&t-tF>2200:P<START+.12||t-visto>1600;h.style.opacity=mostra||tieni?1:0;h.style.visibility=mostra||tieni?'visible':'hidden';const te=aperto?'Rivedi il viaggio':fine?'Tocca il pacchetto':tieni||P>=START+.12?'Tieni premuto per correre':'Scorri a destra e seguimi';if($('ht').textContent!==te)$('ht').textContent=te;h.querySelector('svg').style.display=fine?'none':'';
  if(aperto){if(!tA)tA=t;if(t-tA>750&&!v.classList.contains('scoppio'))scoppia()}
  if(aperto){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';for(const n of fl){n[1]=(n[1]+n[3]/H*1.1)%1;cx.globalAlpha=.8;cx.beginPath();cx.arc(n[0]*W+Math.sin(t/1500+n[4])*16,n[1]*H,n[2],0,7);cx.fill()}}
  requestAnimationFrame(draw)};
